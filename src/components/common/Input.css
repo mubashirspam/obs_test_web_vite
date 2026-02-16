@@ -1,0 +1,80 @@
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.input-full {
+  width: 100%;
+}
+
+.input-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #a0a0a0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-field {
+  padding: 0.7rem 0.9rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: white;
+  transition: all 0.2s ease;
+  min-height: 44px;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: #667eea;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+.input-field::placeholder {
+  color: #666;
+}
+
+.input-field.input-error {
+  border-color: #f5576c;
+}
+
+.input-field.input-error:focus {
+  box-shadow: 0 0 0 3px rgba(245, 87, 108, 0.2);
+}
+
+.input-field:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.input-error-text {
+  font-size: 0.75rem;
+  color: #f5576c;
+}
+
+.textarea-field {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .input-field {
+    font-size: 16px; /* Prevent iOS zoom on focus */
+    padding: 0.875rem 1rem;
+    min-height: 48px;
+  }
+
+  .textarea-field {
+    min-height: 120px;
+  }
+
+  .input-label {
+    font-size: 0.7rem;
+  }
+}
