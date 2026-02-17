@@ -31,19 +31,66 @@ function generateCallbackId(): string {
 }
 
 // Send command to native bridge
+// export function sendToNative(
+//   command: Omit<NativeCommand, "callbackId"> & { callbackId?: string },
+// ) {
+//   if ((window as any).DB) {
+//     const callbackId = command.callbackId || generateCallbackId();
+//     const fullCommand = { ...command, callbackId };
+//     console.log("[Web→Native]", fullCommand);
+//     (window as any).DB.postMessage(JSON.stringify(fullCommand));
+//     return callbackId;
+//   } else {
+//     console.warn("Native bridge not available - running in web-only mode");
+//     return null;
+//   }
+// }
+
 export function sendToNative(
   command: Omit<NativeCommand, "callbackId"> & { callbackId?: string },
 ) {
+  const table = command.payload?.table as string;
+  const storageKey = `db_${table}`;
+
+  // 🟢 If native bridge exists → use it
   if ((window as any).DB) {
     const callbackId = command.callbackId || generateCallbackId();
     const fullCommand = { ...command, callbackId };
+
     console.log("[Web→Native]", fullCommand);
     (window as any).DB.postMessage(JSON.stringify(fullCommand));
+
     return callbackId;
-  } else {
-    console.warn("Native bridge not available - running in web-only mode");
-    return null;
   }
+
+  // 🔥 DEV FALLBACK (localStorage)
+  console.warn("Using localStorage fallback DB");
+
+  const existing = JSON.parse(localStorage.getItem(storageKey) || "[]");
+
+  if (command.action === "create") {
+    const values = command.payload.values as Record<string, unknown>;
+    existing.push({
+      id: Date.now(),
+      ...values,
+    });
+    localStorage.setItem(storageKey, JSON.stringify(existing));
+  }
+
+  if (command.action === "read") {
+    setTimeout(() => {
+      handleNativeMessage({
+        data: JSON.stringify({
+          callbackId: "mock",
+          action: "read",
+          success: true,
+          data: existing,
+        }),
+      });
+    }, 50);
+  }
+
+  return null;
 }
 
 // Register a callback for a specific request

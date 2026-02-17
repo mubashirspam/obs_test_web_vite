@@ -19,11 +19,11 @@ interface TableRecords {
   [tableName: string]: RecordData[];
 }
 
+const DEFAULT_TABLE = "records";
+
 // Context interface
 interface RecordsContextValue {
   records: TableRecords;
-  selectedTable: string | null;
-  setSelectedTable: (table: string | null) => void;
   isLoading: boolean;
   // CRUD operations
   fetchRecords: (table: string) => void;
@@ -50,7 +50,6 @@ const RecordsContext = createContext<RecordsContextValue | null>(null);
 // Provider component
 export function RecordsProvider({ children }: { children: React.ReactNode }) {
   const [records, setRecords] = useState<TableRecords>({});
-  const [selectedTable, setSelectedTable] = useState<string | null>(null);
   const [editingRecord, setEditingRecord] = useState<RecordData | null>(null);
   const [logs, setLogs] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -129,55 +128,100 @@ export function RecordsProvider({ children }: { children: React.ReactNode }) {
     [addLog],
   );
 
+  useEffect(() => {
+    setTimeout(() => {
+      fetchRecords(DEFAULT_TABLE);
+    }, 0);
+  }, [fetchRecords]);
+
   // Create a new record
+  // const createRecord = useCallback(
+  //   (table: string, values: RecordData) => {
+  //     insertRecord(table, values);
+  //     addLog(`Creating record in "${table}"`);
+
+  //     // Optimistic update for demo
+  //     setRecords((prev) => ({
+  //       ...prev,
+  //       [table]: [
+  //         ...(prev[table] || []),
+  //         { ...values, id: values.id || Date.now() },
+  //       ],
+  //     }));
+  //   },
+  //   [addLog],
+  // );
+
   const createRecord = useCallback(
     (table: string, values: RecordData) => {
       insertRecord(table, values);
       addLog(`Creating record in "${table}"`);
 
-      // Optimistic update for demo
-      setRecords((prev) => ({
-        ...prev,
-        [table]: [
-          ...(prev[table] || []),
-          { ...values, id: values.id || Date.now() },
-        ],
-      }));
+      // Delay fetch slightly to allow native DB write
+      setTimeout(() => {
+        fetchRecords(table);
+      }, 100);
     },
-    [addLog],
+    [addLog, fetchRecords],
   );
 
   // Update a record
+  // const updateRecord = useCallback(
+  //   (table: string, id: number | string, values: RecordData) => {
+  //     updateRecordById(table, id, values);
+  //     addLog(`Updating record ${id} in "${table}"`);
+
+  //     // Optimistic update for demo
+  //     setRecords((prev) => ({
+  //       ...prev,
+  //       [table]: (prev[table] || []).map((r) =>
+  //         r.id === id ? { ...r, ...values } : r,
+  //       ),
+  //     }));
+  //     setEditingRecord(null);
+  //   },
+  //   [addLog],
+  // );
+
   const updateRecord = useCallback(
     (table: string, id: number | string, values: RecordData) => {
       updateRecordById(table, id, values);
       addLog(`Updating record ${id} in "${table}"`);
 
-      // Optimistic update for demo
-      setRecords((prev) => ({
-        ...prev,
-        [table]: (prev[table] || []).map((r) =>
-          r.id === id ? { ...r, ...values } : r,
-        ),
-      }));
+      setTimeout(() => {
+        fetchRecords(table);
+      }, 100);
+
       setEditingRecord(null);
     },
-    [addLog],
+    [addLog, fetchRecords],
   );
 
   // Delete a record
+  // const deleteRecord = useCallback(
+  //   (table: string, id: number | string) => {
+  //     deleteRecordById(table, id);
+  //     addLog(`Deleting record ${id} from "${table}"`);
+
+  //     // Optimistic update for demo
+  //     setRecords((prev) => ({
+  //       ...prev,
+  //       [table]: (prev[table] || []).filter((r) => r.id !== id),
+  //     }));
+  //   },
+  //   [addLog],
+  // );
+
   const deleteRecord = useCallback(
     (table: string, id: number | string) => {
       deleteRecordById(table, id);
       addLog(`Deleting record ${id} from "${table}"`);
 
-      // Optimistic update for demo
-      setRecords((prev) => ({
-        ...prev,
-        [table]: (prev[table] || []).filter((r) => r.id !== id),
-      }));
+      setTimeout(() => {
+        fetchRecords(table);
+      }, 100);
     },
-    [addLog],
+    [addLog, fetchRecords],
   );
 
   // Set records for a table (for mock/demo)
@@ -193,8 +237,6 @@ export function RecordsProvider({ children }: { children: React.ReactNode }) {
 
   const value: RecordsContextValue = {
     records,
-    selectedTable,
-    setSelectedTable,
     isLoading,
     fetchRecords,
     createRecord,
