@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import type { Table, Column, RecordData } from "../../types/schema";
 import { useRecords } from "../../context/RecordsContext";
-import { Button, Input, Textarea, Select } from "../common";
+import { Button, Input, Textarea } from "../common";
 import "./RecordForm.css";
 
 interface RecordFormProps {

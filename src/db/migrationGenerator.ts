@@ -56,7 +56,7 @@ export function runMigration(schema: Schema): void {
   sendToNative({
     type: "db",
     action: "migrate",
-    payload,
+    payload: payload as unknown as Record<string, unknown>,
   });
 }
 

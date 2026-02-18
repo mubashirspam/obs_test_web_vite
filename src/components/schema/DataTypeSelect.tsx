@@ -1,4 +1,3 @@
-import React from "react";
 import { DATA_TYPES } from "../../types/schema";
 import type { DataType } from "../../types/schema";
 import { Select } from "../common";

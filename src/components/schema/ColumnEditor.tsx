@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import type { Column, Table, DataType } from "../../types/schema";
+import { useState } from "react";
+import type { Column, Table } from "../../types/schema";
 import { useSchema } from "../../context/SchemaContext";
 import { DataTypeSelect } from "./DataTypeSelect";
 import { Button, Input, Select, ConfirmModal } from "../common";

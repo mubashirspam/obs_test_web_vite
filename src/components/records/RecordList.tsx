@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import type { Table, Column, RecordData } from "../../types/schema";
 import { useRecords } from "../../context/RecordsContext";
 import { Button, Input, Modal, ConfirmModal } from "../common";

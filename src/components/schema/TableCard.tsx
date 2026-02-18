@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import type { Table, Column } from "../../types/schema";
 import { useSchema } from "../../context/SchemaContext";
-import { Button, Modal, ConfirmModal } from "../common";
+import { Modal, ConfirmModal } from "../common";
 import { ColumnEditor } from "./ColumnEditor";
 import "./TableCard.css";
 

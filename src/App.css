@@ -1,7 +1,25 @@
-/* Global App Styles */
-.app {
+/* ═══════════════════════════════════════════════════════════════
+   App Layout & Global Styles
+   ═══════════════════════════════════════════════════════════════ */
+
+/* App Layout — Sidebar + Main */
+.app-layout {
+  display: flex;
   min-height: 100vh;
   background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+}
+
+.app-main {
+  flex: 1;
+  margin-left: 280px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-content {
+  flex: 1;
+  overflow-y: auto;
 }
 
 /* Typography */
@@ -113,6 +131,23 @@ p {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
+/* Loading spinner */
+.loading-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Responsive helpers */
 @media (max-width: 768px) {
   h1 {
@@ -121,6 +156,10 @@ p {
 
   h2 {
     font-size: 1.25rem;
+  }
+
+  .app-main {
+    margin-left: 60px;
   }
 }
 

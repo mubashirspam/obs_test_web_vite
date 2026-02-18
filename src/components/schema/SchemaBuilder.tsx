@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useSchema } from "../../context/SchemaContext";
 import type { Table } from "../../types/schema";
 import { Button, Input, Modal } from "../common";
